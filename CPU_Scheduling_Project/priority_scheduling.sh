@@ -1,5 +1,5 @@
 #!/bin/bash
-# Priority Scheduling with SJF Tie-Breaking
+# Priority Scheduling with SJF
 # Non-Preemptive
 
 current_time=0
