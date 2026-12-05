@@ -2,10 +2,14 @@
 # Priority Scheduling with SJF
 # Non-Preemptive
 
+# Initialize the current CPU time
 current_time=0
-completed=0
-g=0
 
+# Count the number of completed processes
+completed=0
+
+# Count the total number of Gantt Chart blocks, including Idle blocks
+g=0
 declare -a Done
 declare -a Execution_Order
 
