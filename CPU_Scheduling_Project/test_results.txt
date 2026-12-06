@@ -1,0 +1,242 @@
+
+################################################################
+# Test 1: All processes arrive at time 0
+################################################################
+
+========== Process Information ==========
+PID        Arrival Time    Burst Time      Priority  
+P1         0               5               2         
+P2         0               3               1         
+P3         0               4               3         
+==========================================
+
+Execution Order: P2 -> P1 -> P3
+
+==============================================
+              CPU GANTT CHART
+==============================================
++------------+--------------------+----------------+
+|     P2     |         P1         |       P3       |
++------------+--------------------+----------------+
+0            3                    8                12
+
+========== Gantt Block Details ==========
+Process      Start Time      End Time        Duration    
+P2           0               3               3           
+P1           3               8               5           
+P3           8               12              4           
+==========================================
+Total CPU Idle Time : 0
+Total Time          : 12
+CPU Utilization     : 100.00%
+
+========== Time Calculations ==========
+PID        AT         BT         CT         TAT        WT        
+P2         0          3          3          3          0         
+P1         0          5          8          8          3         
+P3         0          4          12         12         8         
+==========================================
+Average Waiting Time    : 3.67
+Average Turnaround Time : 7.67
+
+---------- Verification (expected vs actual) ----------
+  Execution order        expected: P2 P1 P3     actual: P2 P1 P3     [PASS]
+  Average WT             expected: 3.67         actual: 3.67         [PASS]
+  Average TAT            expected: 7.67         actual: 7.67         [PASS]
+  Total idle time        expected: 0            actual: 0            [PASS]
+  Result: PASSED
+
+################################################################
+# Test 2: Different arrival times
+################################################################
+
+========== Process Information ==========
+PID        Arrival Time    Burst Time      Priority  
+P1         0               6               2         
+P2         2               4               1         
+P3         3               2               3         
+==========================================
+
+Execution Order: P1 -> P2 -> P3
+
+==============================================
+              CPU GANTT CHART
+==============================================
++--------------------+-------------+------+
+|         P1         |     P2      |  P3  |
++--------------------+-------------+------+
+0                    6             10     12
+
+========== Gantt Block Details ==========
+Process      Start Time      End Time        Duration    
+P1           0               6               6           
+P2           6               10              4           
+P3           10              12              2           
+==========================================
+Total CPU Idle Time : 0
+Total Time          : 12
+CPU Utilization     : 100.00%
+
+========== Time Calculations ==========
+PID        AT         BT         CT         TAT        WT        
+P1         0          6          6          6          0         
+P2         2          4          10         8          4         
+P3         3          2          12         9          7         
+==========================================
+Average Waiting Time    : 3.67
+Average Turnaround Time : 7.67
+
+---------- Verification (expected vs actual) ----------
+  Execution order        expected: P1 P2 P3     actual: P1 P2 P3     [PASS]
+  Average WT             expected: 3.67         actual: 3.67         [PASS]
+  Average TAT            expected: 7.67         actual: 7.67         [PASS]
+  Total idle time        expected: 0            actual: 0            [PASS]
+  Result: PASSED
+
+################################################################
+# Test 3: Different arrival times with CPU Idle Time
+################################################################
+
+========== Process Information ==========
+PID        Arrival Time    Burst Time      Priority  
+P1         2               3               1         
+P2         8               2               2         
+==========================================
+
+Execution Order: P1 -> P2
+
+==============================================
+              CPU GANTT CHART
+==============================================
++-------------+--------------------+--------------------+-------------+
+|    Idle     |         P1         |        Idle        |     P2      |
++-------------+--------------------+--------------------+-------------+
+0             2                    5                    8             10
+
+========== Gantt Block Details ==========
+Process      Start Time      End Time        Duration    
+Idle         0               2               2           
+P1           2               5               3           
+Idle         5               8               3           
+P2           8               10              2           
+==========================================
+Total CPU Idle Time : 5
+Total Time          : 10
+CPU Utilization     : 50.00%
+
+========== Time Calculations ==========
+PID        AT         BT         CT         TAT        WT        
+P1         2          3          5          3          0         
+P2         8          2          10         2          0         
+==========================================
+Average Waiting Time    : 0.00
+Average Turnaround Time : 2.50
+
+---------- Verification (expected vs actual) ----------
+  Execution order        expected: P1 P2        actual: P1 P2        [PASS]
+  Average WT             expected: 0.00         actual: 0.00         [PASS]
+  Average TAT            expected: 2.50         actual: 2.50         [PASS]
+  Total idle time        expected: 5            actual: 5            [PASS]
+  Result: PASSED
+
+################################################################
+# Test 4: Equal priorities (SJF tie-break)
+################################################################
+
+========== Process Information ==========
+PID        Arrival Time    Burst Time      Priority  
+P1         0               8               1         
+P2         0               3               1         
+P3         0               5               1         
+==========================================
+
+Execution Order: P2 -> P3 -> P1
+
+==============================================
+              CPU GANTT CHART
+==============================================
++-------+------------+--------------------+
+|  P2   |     P3     |         P1         |
++-------+------------+--------------------+
+0       3            8                    16
+
+========== Gantt Block Details ==========
+Process      Start Time      End Time        Duration    
+P2           0               3               3           
+P3           3               8               5           
+P1           8               16              8           
+==========================================
+Total CPU Idle Time : 0
+Total Time          : 16
+CPU Utilization     : 100.00%
+
+========== Time Calculations ==========
+PID        AT         BT         CT         TAT        WT        
+P2         0          3          3          3          0         
+P3         0          5          8          8          3         
+P1         0          8          16         16         8         
+==========================================
+Average Waiting Time    : 3.67
+Average Turnaround Time : 9.00
+
+---------- Verification (expected vs actual) ----------
+  Execution order        expected: P2 P3 P1     actual: P2 P3 P1     [PASS]
+  Average WT             expected: 3.67         actual: 3.67         [PASS]
+  Average TAT            expected: 9.00         actual: 9.00         [PASS]
+  Total idle time        expected: 0            actual: 0            [PASS]
+  Result: PASSED
+
+################################################################
+# Test 5: Mixed - priorities, SJF tie-break and Idle Time
+################################################################
+
+========== Process Information ==========
+PID        Arrival Time    Burst Time      Priority  
+P1         0               3               2         
+P2         1               2               1         
+P3         2               1               1         
+P4         10              2               3         
+==========================================
+
+Execution Order: P1 -> P3 -> P2 -> P4
+
+==============================================
+              CPU GANTT CHART
+==============================================
++---------------+-----+----------+--------------------+----------+
+|      P1       | P3  |    P2    |        Idle        |    P4    |
++---------------+-----+----------+--------------------+----------+
+0               3     4          6                    10         12
+
+========== Gantt Block Details ==========
+Process      Start Time      End Time        Duration    
+P1           0               3               3           
+P3           3               4               1           
+P2           4               6               2           
+Idle         6               10              4           
+P4           10              12              2           
+==========================================
+Total CPU Idle Time : 4
+Total Time          : 12
+CPU Utilization     : 66.67%
+
+========== Time Calculations ==========
+PID        AT         BT         CT         TAT        WT        
+P1         0          3          3          3          0         
+P3         2          1          4          2          1         
+P2         1          2          6          5          3         
+P4         10         2          12         2          0         
+==========================================
+Average Waiting Time    : 1.00
+Average Turnaround Time : 3.00
+
+---------- Verification (expected vs actual) ----------
+  Execution order        expected: P1 P3 P2 P4  actual: P1 P3 P2 P4  [PASS]
+  Average WT             expected: 1.00         actual: 1.00         [PASS]
+  Average TAT            expected: 3.00         actual: 3.00         [PASS]
+  Total idle time        expected: 4            actual: 4            [PASS]
+  Result: PASSED
+
+================================================================
+  TEST SUMMARY: 5 passed, 0 failed (total 5)
+================================================================
