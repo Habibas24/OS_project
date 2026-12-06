@@ -50,14 +50,46 @@ The selected process runs to completion (**non-preemptive**), then the decision 
 
 ## Getting Started
 
-**Requirements:** Bash and `awk` (available by default on Linux, macOS, and WSL / Git Bash on Windows).
+**Requirements:** Bash and `awk`. Both come pre-installed on Ubuntu / Linux and macOS, and on Windows through WSL or Git Bash. Nothing needs to be installed.
+
+### Run on Ubuntu / Linux
 
 ```bash
+# 1. Get the project
 git clone <your-repo-url>
 cd <your-repo-folder>
+
+# 2. Give the script permission to run (once)
 chmod +x main.sh
+
+# 3. Run it
 ./main.sh
 ```
+
+You can also run it without `chmod`:
+
+```bash
+bash main.sh
+```
+
+> Run it with `bash`, not `sh main.sh`. On Ubuntu `sh` is `dash`, which does not support all the Bash features used here.
+
+### Quick commands
+
+```bash
+./main.sh --test        # run all 5 built-in tests
+./main.sh --test 3      # run test scenario 3 only
+./main.sh --manual      # enter your own processes
+./main.sh --test > test_results.txt   # save the test output to a file
+```
+
+### Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| `Permission denied` | Run `chmod +x main.sh` |
+| `bad interpreter` or `^M` in the error | The file has Windows line endings. Run `sed -i 's/\r$//' main.sh` |
+| Strange errors with `sh main.sh` | Use `bash main.sh` or `./main.sh` instead |
 
 ---
 
@@ -192,6 +224,15 @@ CPU Utilization = (Total Time - Idle Time) / Total Time × 100
 | 4 | Gantt Chart & Output | `display_gantt`, `print_execution_order` |
 | 5 | Testing & Integration | `run_test`, `run_scenario`, `run_all_tests`, `main_menu` |
 
+### Repository files
+
+```
+.
+├── main.sh            # the full program (all 5 parts)
+├── README.md          # this file
+└── test_results.txt   # saved output of ./main.sh --test
+```
+
 ### Shared data structures
 
 | Array | Meaning | Filled by |
@@ -218,7 +259,7 @@ read_input → schedule → calculate → print_execution_order → display_gant
 | 2 | Scheduling Algorithm | _Habiba Hossam_ |
 | 3 | Time Calculations | _Habiba Ahmed_ |
 | 4 | Gantt Chart & Output | _Basmala Hussein_ |
-| 5 | Testing & Integration | _Roaa hamada_ |
+| 5 | Testing & Integration | _Roaa Hamada_ |
 
 ---
 
