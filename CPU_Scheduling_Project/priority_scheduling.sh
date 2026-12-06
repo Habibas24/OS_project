@@ -3,7 +3,7 @@
 # =====================================================
 # Part 2: Scheduling Algorithm
 # Priority Scheduling (Non-Preemptive)
-# Tie-breaker: SJF (Shortest Burst Time)
+#SJF (Shortest Burst Time)
 # Convention: smaller priority number = higher priority
 # =====================================================
 #
@@ -24,7 +24,7 @@ current_time=0      # current CPU time
 completed=0         # number of finished processes
 g=0                 # number of Gantt blocks (processes + idle periods)
 
-# Helper arrays
+
 declare -a Done                 # 0 = not finished, 1 = finished
 declare -a Execution_Order      # order in which processes are executed
 
@@ -66,7 +66,7 @@ do
             then
                 selected=$i
 
-            # Same priority: apply tie-breaking rules
+            # Same priority
             elif (( Priority[i] == Priority[selected] ))
             then
 
