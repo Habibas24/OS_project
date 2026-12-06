@@ -1,25 +1,25 @@
-# 🖥️ CPU Scheduling Simulation
+# CPU Scheduling Simulation
 
 A Bash-based simulator for **Priority Scheduling (Non-Preemptive)** that uses **SJF (Shortest Job First)** to break ties between processes with equal priority. It draws a **Gantt Chart** in the terminal, handles **CPU idle time**, and calculates **CT, TAT, WT** and their averages.
 
 ---
 
-## 📌 Table of Contents
+## Table of Contents
 
-- [Features](#-features)
-- [How the Algorithm Works](#-how-the-algorithm-works)
-- [Getting Started](#-getting-started)
-- [Usage](#-usage)
-- [Input Validation](#-input-validation)
-- [Test Scenarios](#-test-scenarios)
-- [Sample Output](#-sample-output)
-- [Formulas](#-formulas)
-- [Project Structure](#-project-structure)
-- [Team](#-team)
+- [Features](#features)
+- [How the Algorithm Works](#how-the-algorithm-works)
+- [Getting Started](#getting-started)
+- [Usage](#usage)
+- [Input Validation](#input-validation)
+- [Test Scenarios](#test-scenarios)
+- [Sample Output](#sample-output)
+- [Formulas](#formulas)
+- [Project Structure](#project-structure)
+- [Team](#team)
 
 ---
 
-## ✨ Features
+## Features
 
 - **Priority Scheduling** (non-preemptive) – smaller number = higher priority
 - **SJF tie-break** – equal priority → shortest burst time wins (then earliest arrival)
@@ -33,7 +33,7 @@ A Bash-based simulator for **Priority Scheduling (Non-Preemptive)** that uses **
 
 ---
 
-## 🧠 How the Algorithm Works
+## How the Algorithm Works
 
 At every scheduling decision, the simulator looks at the processes that **have already arrived** and are **not finished**, then picks one using these rules:
 
@@ -48,7 +48,7 @@ The selected process runs to completion (**non-preemptive**), then the decision 
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 **Requirements:** Bash and `awk` (available by default on Linux, macOS, and WSL / Git Bash on Windows).
 
@@ -61,7 +61,7 @@ chmod +x main.sh
 
 ---
 
-## ▶️ Usage
+## Usage
 
 | Command | Description |
 |---------|-------------|
@@ -88,7 +88,7 @@ For each process you enter: **PID**, **Arrival Time**, **Burst Time**, and **Pri
 
 ---
 
-## 🛡️ Input Validation
+## Input Validation
 
 | Field | Rule |
 |-------|------|
@@ -102,7 +102,7 @@ Invalid input is rejected and the question is asked again.
 
 ---
 
-## 🧪 Test Scenarios
+## Test Scenarios
 
 All expected values were calculated by hand, and the script compares them with the actual output automatically.
 
@@ -127,7 +127,7 @@ The command exits with code `0` if all tests pass, and `1` otherwise.
 
 ---
 
-## 📺 Sample Output
+## Sample Output
 
 Test 5 (mixed scenario):
 
@@ -167,7 +167,7 @@ Average Turnaround Time : 3.00
 
 ---
 
-## 📐 Formulas
+## Formulas
 
 ```
 CT  (Completion Time)  = time at which the process finishes
@@ -180,7 +180,7 @@ CPU Utilization = (Total Time - Idle Time) / Total Time × 100
 
 ---
 
-## 🗂️ Project Structure
+## Project Structure
 
 `main.sh` is organized in 5 parts, one per team member. All parts share the same global arrays:
 
@@ -210,7 +210,7 @@ read_input → schedule → calculate → print_execution_order → display_gant
 
 ---
 
-## 👩‍💻 Team
+## Team
 
 | Member | Part | Name |
 |--------|------|------|
@@ -218,10 +218,10 @@ read_input → schedule → calculate → print_execution_order → display_gant
 | 2 | Scheduling Algorithm | _Habiba Hossam_ |
 | 3 | Time Calculations | _Habiba Ahmed_ |
 | 4 | Gantt Chart & Output | _Basmala Hussein_ |
-| 5 | Testing & Integration | _Roaa Hamada_ |
+| 5 | Testing & Integration | _Roaa hamada_ |
 
 ---
 
-## 📄 License
+## License
 
 This project was created for educational purposes as part of a university course.
